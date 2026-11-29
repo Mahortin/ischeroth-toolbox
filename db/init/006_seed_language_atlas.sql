@@ -86,21 +86,37 @@ INSERT INTO language_relations (language_id, related_language_id, relation_type)
 (38, 39, 'close'); -- Nalakschuv and Naxchuv are closely related.
 
 INSERT INTO scripts (id, name, description) VALUES
-(1, 'Thyri-Ikonografie', 'Zeichenschrift der Satyre'),
-(2, 'Amonale-Linien', 'Krallenschrift der Felida (~Keilschrift)'),
-(3, 'Pachatal-Knoten', 'Knotenschrift der Adrisya'),
-(4, 'Ilargia', 'Buchstabenschrift der Menschen von Akadam'),
-(5, 'Malereien', NULL);
+-- allgemein
+(1, 'Echsische Zeichen', 'Schrift der Echsenkulturen'),
+(2, 'Erenya', 'Schrift der Elfen'),
+(3, 'Seerunen', 'Runenschrift der Seevölker (Runen, Spiral-/Kreisförmig mit Punkten)'),
+(4, 'Zwergenrunen', 'Runenschrift (~Furthark)'),
+-- Land der Riesen
+(5, 'Thyri-Ikonografie', 'Zeichenschrift der Satyre'),
+-- Amon
+(6, 'Amonale-Linien', 'Krallenschrift der Felida (~Keilschrift)'),
+(7, 'Pachatal-Knoten', 'Knotenschrift der Adrisya'),
+-- Tairam
+(8, 'Drakkische Lettern', 'Buchstabenschrift Tairams'),
+(9, 'Linien der Erleuchtung', 'Ligaturschrift'),
+(10, 'Orkglyphen', 'Schrift der Orks und Goblins'),
+-- Akadam
+(11, 'Ilargia', 'Buchstabenschrift der Menschen von Akadam'),
+-- Echseninseln
+-- Tsuinsuta
+-- Zerschmetterte Lande
+-- divers
+(12, 'Malereien', NULL);
 
 INSERT INTO language_scripts (language_id, script_id) VALUES
-(17, 1), -- Thyri / Thyri-Ikonografie
-(22, 2), -- Amonal / Amonale-Linien
-(16, 1), -- Thalorai / Thyri-Ikonografie
-(20, 1), -- Wulnari / Thyri-Ikonografie
-(20, 5), -- Wulnari / Malereien
-(13, 3), -- Pachatal / Pachatal-Knoten
-(34, 4), -- Meral / Ilargia
-(35, 4); -- Rosella / Ilargia
+(17, 5), -- Thyri / Thyri-Ikonografie
+(22, 6), -- Amonal / Amonale-Linien
+(16, 5), -- Thalorai / Thyri-Ikonografie
+(20, 5), -- Wulnari / Thyri-Ikonografie
+(20, 12), -- Wulnari / Malereien
+(13, 7), -- Pachatal / Pachatal-Knoten
+(34, 11), -- Meral / Ilargia
+(35, 11); -- Rosella / Ilargia
 
 INSERT INTO language_areas (language_id, area_id, important) VALUES
 
@@ -168,11 +184,11 @@ INSERT INTO language_areas (language_id, area_id, important) VALUES
 
 INSERT INTO script_areas (script_id, area_id, important) VALUES
 -- LdR
-(1, 1, TRUE), -- Thyri-Ikonografie / Land der Riesen
-(2, 1, TRUE), -- Amonale-Linien / Land der Riesen
-(3, 1, FALSE), -- Pachatal-Knoten / Land der Riesen
+(5, 1, TRUE), -- Thyri-Ikonografie / Land der Riesen
+(6, 1, TRUE), -- Amonale-Linien / Land der Riesen
+(7, 1, FALSE), -- Pachatal-Knoten / Land der Riesen
 -- Amon
-(2, 2, TRUE), -- Amonale-Linien / Amon
+(6, 2, TRUE), -- Amonale-Linien / Amon
 -- Tairam
 -- Akadam
-(4, 4, TRUE); -- Ilargia / Akadam
+(11, 4, TRUE); -- Ilargia / Akadam

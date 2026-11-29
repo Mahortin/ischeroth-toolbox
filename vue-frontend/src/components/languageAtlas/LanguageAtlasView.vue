@@ -132,7 +132,7 @@ const connections = computed(() => {
 
         <label class="name-filter">
           <strong>Nach Namen filtern</strong>
-          <input v-model="nameQuery" class="app-button" type="search" placeholder="z. B. th" />
+          <input v-model="nameQuery" class="app-button" type="search" placeholder="z. B. Thyri" />
         </label>
 
         <fieldset>

@@ -5,13 +5,79 @@ INSERT INTO areas (id, name) VALUES
 (4, 'Akadam');
 
 INSERT INTO languages (id, name, description) VALUES
-(1, 'Thyri', 'Reisesprache der Satyre'),
-(2, 'Amonal', 'Sprache der Felida von Amon'),
-(3, 'Thalorai', 'Hochsprache der Satyre'),
-(4, 'Wulnari', 'Sprache der Wolfire im Land der Riesen'),
-(5, 'Meral', 'Sprache der Menschen'),
-(6, 'Rosella', 'Sprache der Menschen von Köngireich Rosella'),
-(7, 'Pachatal', 'Sprache der Adrisya im Lan der Riesen');
+-- Allgemein
+(1, 'Drakkarum', 'Sprache der Drachen'),
+(2, 'Koßra', 'Sprache der Echsenwesen'),
+(3, 'Kramadûm', 'Alte Sprache der Zwerge'),
+(4, 'Lorenya', 'Sprache der Elfen'),
+(5, 'Rahadûm', 'Sprache der Zwerge'),
+(6, 'Tsakka''aira', 'Niederes Drachisch'),
+(7, 'Xal''kaira', 'Alte Sprache der Echsenwesen'),
+-- Land der Riesen
+(8, 'Jagrath', 'Sprache der Pyanthar'),
+(9, 'Kawirikwa', 'Sprache der nomadischen Patar des Land der Riesen'),
+(10, 'Krakra', 'Sprache der Corvior'),
+(11, 'Lacquesh', 'Sprache der Lorel der Westküste des Land der Riesen'),
+(12, 'Oreale', 'Sprache der Lorel der Ostküste des Land der Riesen'),
+(13, 'Pachatal', 'Sprache der Adrisya im Land der Riesen'),
+(14, 'Simtala', 'Sprache der Singha'),
+(15, 'Tchurukwa', 'Sprache der ansässigeren Patar des Land der Riesen'),
+(16, 'Thalorai', 'Hochsprache der Satyre'),
+(17, 'Thyri', 'Reisesprache der Satyre'),
+(18, 'Tlapanji', 'Sprache der Baghira'),
+(19, 'Ursvard', 'Sprache der Ursid'),
+(20, 'Wulnari', 'Sprache der Wolfire'),
+(21, 'Xaltl', 'Sprache der Charaki des Land der Riesen'),
+-- Amon
+(22, 'Amonal', 'Sprache der Felida von Amon'),
+(23, 'Hara-Hara', 'Sprache der Harakhaya'),
+(24, 'Kachuckwa', 'Sprache der Patar auf Amon'),
+-- Tairam
+(25, 'Beyla', 'Sprache der Beylira'),
+(26, 'Drakisch', 'Sprache der Drakischen Inseln'),
+(27, 'Gorn', 'Gemeine Sprache des Sonnenreichs'),
+(28, 'Hansisch', 'Sprache der Menschen Tairams'),
+(29, 'Jubnag', 'Sprache der Goblins'),
+(30, 'Ogorin', 'Hochsprache der Sonnenreichs'),
+(31, 'Tha''Igal', 'Hochsprache der Orks'),
+(32, 'Thak', 'Sprache der Orks'),
+(33, 'Tyrven', 'Sprache der Tyrvar'),
+-- Akadam
+(34, 'Meral', 'Sprache der Menschen'),
+(35, 'Rosella', 'Sprache der Menschen von Köngireich Rosella'),
+-- Echseninseln
+-- Tsuinsuta
+(36, 'Nezugo', 'Sprache der Nezumi'),
+(37, 'Yorn', 'Sprache des Jadereichs'),
+-- Zerschmetterte Land
+(38, 'Nalakschuv', 'Sprache des Seekönigreichs Larantha'),
+(39, 'Naxchuv', 'Sprache der Charaki der zerschmetternden Inseln (Larantha)'),
+-- diverse
+(40, 'Atamon', 'Sprache der meisten Stämme bei Drelak-Naelor');
+
+-- Store each pair with the smaller language ID first. Age labels describe the second language.
+INSERT INTO language_relations (language_id, related_language_id, relation_type) VALUES
+(1, 6, 'distant'), -- Drakkarum and Tsakka''aira are distantly related.
+(1, 26, 'distant'), -- Drakkarum and Drakisch are distantly related.
+(2, 7, 'old'), -- Koßra is younger than Xal'kaira.
+(3, 5, 'young'), -- Rahadûm is younger than Kramadûm.
+(6, 7, 'distant'), -- Xal'kaira and Tsakka'aira are distantly related.
+(9, 15, 'close'), -- Kawirikwa and Tchurukwa are closely related.
+(9, 24, 'close'), -- Kawirikwa and Kachuckwa are closely related.
+(11, 12, 'close'), -- Lacquesh and Oreale are closely related.
+(11, 38, 'distant'), -- Lacquesh and Nalakschuv are distantly related.
+(15, 24, 'close'), -- Tchurukwa and Kachuckwa are closely related.
+(16, 17, 'young'), -- Thalorai (16) is older than Thyri (17).
+(21, 39, 'distant'), -- Xaltl and Naxchuv are distantly related.
+(25, 28, 'close'), -- Beyla and Hansisch are closely related.
+(25, 33, 'distant'), -- Beyla and Tyrven are distantly related.
+(26, 30, 'distant'), -- Drakisch and Ogorin are distantly related.
+(27, 30, 'old'), -- Gorn (27) is younger than Ogorin (30).
+(28, 33, 'distant'), -- Hansisch and Tyrven are distantly related.
+(29, 32, 'close'), -- Thak and Jubnag are closely related.
+(31, 32, 'young'), -- Thak (32) is younger than Tha'Igal (31).
+(34, 35, 'close'), -- Meral and Rosella are closely related.
+(38, 39, 'close'); -- Nalakschuv and Naxchuv are closely related.
 
 INSERT INTO scripts (id, name, description) VALUES
 (1, 'Thyri-Ikonografie', 'Zeichenschrift der Satyre'),
@@ -21,31 +87,31 @@ INSERT INTO scripts (id, name, description) VALUES
 (5, 'Malereien', NULL);
 
 INSERT INTO language_scripts (language_id, script_id) VALUES
-(1, 1), -- Thyri / Thyri-Ikonografie
-(2, 2), -- Amonal / Amonale-Linien
-(3, 1), -- Thalorai / Thyri-Ikonografie
-(4, 1), -- Wulnari / Thyri-Ikonografie
-(4, 5), -- Wulnari / Malereien
-(7, 3), -- Pachatal / Pachatal-Knoten
-(5, 4), -- Meral / Ilargia
-(6, 4); -- Rosella / Ilargia
+(17, 1), -- Thyri / Thyri-Ikonografie
+(22, 2), -- Amonal / Amonale-Linien
+(16, 1), -- Thalorai / Thyri-Ikonografie
+(20, 1), -- Wulnari / Thyri-Ikonografie
+(20, 5), -- Wulnari / Malereien
+(13, 3), -- Pachatal / Pachatal-Knoten
+(34, 4), -- Meral / Ilargia
+(35, 4); -- Rosella / Ilargia
 
 INSERT INTO language_areas (language_id, area_id, important) VALUES
 -- LdR
-(1, 1, TRUE), -- Thyri / Land der Riesen
-(2, 1, TRUE), -- Amonal / Land der Riesen
-(3, 1, FALSE), -- Thalorai / Land der Riesen
-(4, 1, FALSE), -- Wulnari / Land der Riesen
-(7, 1, FALSE), -- Pachatal / Land der Riesen
+(17, 1, TRUE), -- Thyri / Land der Riesen
+(22, 1, TRUE), -- Amonal / Land der Riesen
+(16, 1, FALSE), -- Thalorai / Land der Riesen
+(20, 1, FALSE), -- Wulnari / Land der Riesen
+(13, 1, FALSE), -- Pachatal / Land der Riesen
 -- Amon
-(2, 2, TRUE), -- Amonal / Land der Riesen
-(1, 2, FALSE), -- Thyri / Land der Riesen
-(3, 2, FALSE), -- Thalorai / Land der Riesen
-(4, 2, FALSE), -- Wulnari / Land der Riesen
-(7, 2, FALSE), -- Pachatal / Land der Riesen
+(22, 2, TRUE), -- Amonal / Land der Riesen
+(17, 2, FALSE), -- Thyri / Land der Riesen
+(16, 2, FALSE), -- Thalorai / Land der Riesen
+(20, 2, FALSE), -- Wulnari / Land der Riesen
+(13, 2, FALSE), -- Pachatal / Land der Riesen
 -- Akadam
-(5, 4, TRUE), -- Meral / Akadam
-(6, 4, TRUE); -- Rosella / Akadam
+(34, 4, TRUE), -- Meral / Akadam
+(35, 4, TRUE); -- Rosella / Akadam
 
 INSERT INTO script_areas (script_id, area_id, important) VALUES
 -- LdR

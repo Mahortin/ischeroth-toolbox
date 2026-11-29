@@ -32,6 +32,19 @@ CREATE TABLE IF NOT EXISTS language_scripts (
   FOREIGN KEY (script_id) REFERENCES scripts (id)
 );
 
+CREATE TABLE IF NOT EXISTS language_relations (
+  language_id BIGINT NOT NULL,
+  related_language_id BIGINT NOT NULL,
+  relation_type VARCHAR(7) NOT NULL,
+  PRIMARY KEY (language_id, related_language_id),
+  FOREIGN KEY (language_id) REFERENCES languages (id),
+  FOREIGN KEY (related_language_id) REFERENCES languages (id),
+  -- Store the smaller ID first so each pair appears once.
+  CHECK (language_id < related_language_id),
+  -- Age labels describe related_language_id relative to language_id.
+  CHECK (relation_type IN ('close', 'distant', 'old', 'young'))
+);
+
 CREATE TABLE IF NOT EXISTS script_areas (
   script_id BIGINT NOT NULL,
   area_id BIGINT NOT NULL,

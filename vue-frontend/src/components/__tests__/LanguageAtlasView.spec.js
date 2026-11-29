@@ -15,7 +15,7 @@ it('keeps area and type filters when switching layouts and shows shared scripts'
     }))
   vi.mocked(fetchLanguageAtlas).mockResolvedValueOnce({
     areas: entries(['Land der Riesen', 'Amon', 'Tairam', 'Akadam']),
-    languages: entries(['Thyri', 'Amonal', 'Wulnari', 'Meral', 'Rosella']),
+    languages: entries(['Thyri', 'Amonal', 'Wulnari', 'Meral', 'Rosella', 'Thalorai']),
     scripts: entries([
       'Thyri-Ikonografie',
       'Amonale-Linien',
@@ -31,6 +31,7 @@ it('keeps area and type filters when switching layouts and shows shared scripts'
       [3, 1, false],
       [4, 4, true],
       [5, 4, true],
+      [6, 1, false],
     ]),
     scriptAreas: assignments([
       [1, 1, true],
@@ -45,6 +46,7 @@ it('keeps area and type filters when switching layouts and shows shared scripts'
       [3, 5],
       [4, 4],
       [5, 4],
+      [6, 1],
     ].map(([languageId, scriptId]) => ({ languageId, scriptId })),
   })
   const wrapper = mount(LanguageAtlasView)
@@ -59,7 +61,7 @@ it('keeps area and type filters when switching layouts and shows shared scripts'
 
   const search = wrapper.get('input[type="search"]')
   await search.setValue(' tH ')
-  expect(names()).toEqual(['Thyri', 'Thyri-Ikonografie'])
+  expect(names()).toEqual(['Thyri', 'Thalorai', 'Thyri-Ikonografie'])
   await search.setValue('YrI')
   expect(names()).toEqual(['Thyri', 'Thyri-Ikonografie'])
   await search.setValue('xyz')
@@ -78,7 +80,7 @@ it('keeps area and type filters when switching layouts and shows shared scripts'
   expect(names()).toEqual(['Amonale-Linien', 'Thyri-Ikonografie', 'Malereien', 'Pachatal-Knoten'])
   await choose('Essentiell')
   expect(names()).toEqual(['Amonale-Linien', 'Thyri-Ikonografie'])
-  expect(wrapper.text()).not.toContain('Wulnari')
+  expect(wrapper.text()).toContain('Thyri, Thalorai, Wulnari')
 
   await choose('Gebietsatlas')
   expect(wrapper.get('.group h2').text()).toBe('Land der Riesen')
@@ -91,7 +93,14 @@ it('keeps area and type filters when switching layouts and shows shared scripts'
     'Amonale-Linien',
     'Thyri-Ikonografie',
   ])
-  expect(wrapper.text()).not.toContain('Wulnari')
+  const thyriScript = wrapper
+    .findAll('.connection')
+    .find((entry) => entry.get('h2').text() === 'Thyri-Ikonografie')
+  expect(thyriScript.findAll('.related-list li').map((language) => language.text())).toEqual([
+    'Thyri',
+    'Thalorai',
+    'Wulnari',
+  ])
   await choose('Essentiell')
   expect(wrapper.text()).toContain('Wulnari')
   await wrapper.get('select').setValue('4')

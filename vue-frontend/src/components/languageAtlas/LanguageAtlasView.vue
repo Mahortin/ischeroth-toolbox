@@ -70,13 +70,13 @@ function sectionsFor(selectedArea) {
     script.related = related
     return script
   })
-  const matches = (entry) =>
+  const matchesAreaAndName = (entry) =>
     (selectedArea === null || entry.areaIds.has(selectedArea)) &&
-    (!essentialOnly.value || entry.important) &&
     entry.name.toLocaleLowerCase('de').includes(normalizedNameQuery.value)
+  const matches = (entry) => matchesAreaAndName(entry) && (!essentialOnly.value || entry.important)
 
   for (const entry of [...languages, ...scripts]) {
-    entry.related = entry.related.filter(matches).sort(byImportance)
+    entry.related = entry.related.filter(matchesAreaAndName).sort(byImportance)
   }
 
   return [
@@ -96,10 +96,11 @@ const groups = computed(() => {
 const showConnections = computed(() => layout.value === 'links' && type.value === 'all')
 const connections = computed(() => {
   const [languages, scripts] = sectionsFor(area.value).map((section) => section.entries)
+  const visibleScriptIds = new Set(scripts.map(({ id }) => id))
   return [
     ...scripts.map((script) => ({ ...script, kind: 'Schrift' })),
     ...languages
-      .filter((language) => !language.related.length)
+      .filter((language) => !language.related.some(({ id }) => visibleScriptIds.has(id)))
       .map((language) => ({ ...language, kind: 'Sprache' })),
   ].sort(byImportance)
 })

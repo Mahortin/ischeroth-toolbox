@@ -1,0 +1,9 @@
+-- Create name table
+CREATE TABLE IF NOT EXISTS names (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  species_group VARCHAR(255) NOT NULL,
+  culture_group VARCHAR(255) NOT NULL,
+  gender VARCHAR(255) NOT NULL,
+  meaning VARCHAR(255) NOT NULL
+);

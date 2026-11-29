@@ -10,7 +10,7 @@ With Docker running and the Compose plugin available in your shell, run this fro
 bash scripts/startup.sh
 ```
 
-Open http://localhost:5173. Vite reloads frontend changes and proxies API requests to Spring Boot. After editing backend code, rerun startup to rebuild the backend image. The `ischeroth-dev` Compose project uses the local credentials in `config.dev.env` and initializes a fresh database from `db/init.sql`.
+Open http://localhost:5173. Vite reloads frontend changes and proxies API requests to Spring Boot. After editing backend code, rerun startup to rebuild the backend image. The `ischeroth-dev` Compose project uses the local credentials in `config.dev.env` and initializes a fresh database by running the numbered SQL files in `db/init/` in filename order.
 
 Run `bash scripts/shutdown.sh` to stop the stack and keep the local database volume.
 

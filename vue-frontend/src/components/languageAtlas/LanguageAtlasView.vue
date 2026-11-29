@@ -98,7 +98,6 @@ const groups = computed(() => {
   <div class="atlas">
     <header>
       <h1 class="font-display">Sprachen &amp; Schriften</h1>
-      <p>Entdecke Sprachen und Schriften aus Ischeroth nach Gebiet.</p>
     </header>
 
     <div v-if="loadFailed">

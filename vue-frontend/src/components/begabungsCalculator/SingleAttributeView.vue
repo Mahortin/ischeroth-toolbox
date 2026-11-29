@@ -1,6 +1,10 @@
 <script setup>
 import { computed } from 'vue'
-import { useAttributeStore } from '@/stores/attributeStore'
+import {
+  MAX_BASE_ATTRIBUTE_VALUE,
+  MIN_BASE_ATTRIBUTE_VALUE,
+  useAttributeStore,
+} from '@/stores/attributeStore'
 
 const props = defineProps({
   attributeId: [String, Number],
@@ -12,7 +16,17 @@ const props = defineProps({
 
 const store = useAttributeStore()
 const currentValue = computed(() => store.getIncreasedValue(props.attributeId))
-const adjustments = [-4, -1, 1, 4]
+const baseValueOptions = Array.from(
+  { length: MAX_BASE_ATTRIBUTE_VALUE - MIN_BASE_ATTRIBUTE_VALUE + 1 },
+  (_, index) => MIN_BASE_ATTRIBUTE_VALUE + index,
+)
+
+function commitBaseValue(event) {
+  const control = event.currentTarget
+  const value = control.value === '' ? NaN : Number(control.value)
+  const savedValue = store.setBaseValue(props.attributeId, value)
+  control.value = savedValue ?? props.attributeValue
+}
 </script>
 
 <template>
@@ -38,17 +52,26 @@ const adjustments = [-4, -1, 1, 4]
     <div class="attribute-actions">
       <div class="action-group base-actions" role="group" aria-label="Basiswert">
         <span class="action-label" aria-hidden="true">Basiswert</span>
-        <div class="action-buttons">
-          <button
-            v-for="adjustment in adjustments"
-            :key="adjustment"
-            type="button"
-            class="app-button"
-            @click="store.adjustBaseValue(attributeId, adjustment)"
-          >
-            {{ adjustment < 0 ? '−' : '+' }}{{ Math.abs(adjustment) }}
-          </button>
-        </div>
+        <input
+          class="app-button base-input"
+          type="number"
+          :min="MIN_BASE_ATTRIBUTE_VALUE"
+          :max="MAX_BASE_ATTRIBUTE_VALUE"
+          :value="attributeValue"
+          :aria-label="`Basiswert für ${attributeName}`"
+          @change="commitBaseValue"
+          @keydown.enter.prevent="commitBaseValue"
+        />
+        <select
+          class="app-button base-select"
+          :value="attributeValue"
+          :aria-label="`Basiswert für ${attributeName}`"
+          @change="commitBaseValue"
+        >
+          <option v-for="value in baseValueOptions" :key="value" :value="value">
+            {{ value }}
+          </option>
+        </select>
       </div>
 
       <div class="action-group talent-actions" role="group" aria-label="Begabung">
@@ -147,8 +170,24 @@ const adjustments = [-4, -1, 1, 4]
   gap: 0.25rem;
 }
 
-.base-actions .action-buttons {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.base-input,
+.base-select {
+  inline-size: 100%;
+  font: inherit;
+}
+
+.base-select {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .base-input {
+    display: none;
+  }
+
+  .base-select {
+    display: block;
+  }
 }
 
 .talent-actions .action-buttons {

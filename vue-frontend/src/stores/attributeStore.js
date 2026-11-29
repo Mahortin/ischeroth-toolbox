@@ -2,6 +2,9 @@ import { defineStore } from 'pinia'
 import { fetchAttributes } from '@/services/attributeService'
 import { effectiveAttributeValue } from './statCalculations'
 
+export const MIN_BASE_ATTRIBUTE_VALUE = 6
+export const MAX_BASE_ATTRIBUTE_VALUE = 16
+
 export const useAttributeStore = defineStore('attributeStore', {
   state: () => ({
     attributes: [],
@@ -63,9 +66,17 @@ export const useAttributeStore = defineStore('attributeStore', {
     },
     adjustBaseValue(id, adjustment) {
       const attribute = this.attributes.find((entry) => entry.id === id)
-      if (!attribute) return
+      if (attribute) this.setBaseValue(id, attribute.value + adjustment)
+    },
+    setBaseValue(id, value) {
+      const attribute = this.attributes.find((entry) => entry.id === id)
+      if (!attribute || !Number.isFinite(value)) return
 
-      attribute.value = Math.min(16, Math.max(7, attribute.value + adjustment))
+      attribute.value = Math.min(
+        MAX_BASE_ATTRIBUTE_VALUE,
+        Math.max(MIN_BASE_ATTRIBUTE_VALUE, Math.round(value)),
+      )
+      return attribute.value
     },
   },
 })

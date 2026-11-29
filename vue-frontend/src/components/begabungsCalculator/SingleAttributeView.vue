@@ -1,10 +1,13 @@
 <script setup>
 import { computed } from 'vue'
-import { useAttributeStore } from '@/stores/attributeStore'
+import {
+  MAX_BASE_ATTRIBUTE_VALUE,
+  MIN_BASE_ATTRIBUTE_VALUE,
+  useAttributeStore,
+} from '@/stores/attributeStore'
 
 const props = defineProps({
   attributeId: [String, Number],
-  attributeShortName: String,
   attributeName: String,
   attributeValue: Number,
   increased: Number,
@@ -12,151 +15,144 @@ const props = defineProps({
 
 const store = useAttributeStore()
 const currentValue = computed(() => store.getIncreasedValue(props.attributeId))
-const adjustments = [-4, -1, 1, 4]
+const baseValueOptions = Array.from(
+  { length: MAX_BASE_ATTRIBUTE_VALUE - MIN_BASE_ATTRIBUTE_VALUE + 1 },
+  (_, index) => MIN_BASE_ATTRIBUTE_VALUE + index,
+)
+
+function commitBaseValue(event) {
+  const control = event.currentTarget
+  const value = control.value === '' ? NaN : Number(control.value)
+  const savedValue = store.setBaseValue(props.attributeId, value)
+  control.value = savedValue ?? props.attributeValue
+}
 </script>
 
 <template>
-  <div class="app-panel attribute-info">
-    <div class="attribute-header">
-      <span class="attribute-name">{{ attributeName }} ({{ attributeShortName }})</span>
-      <div class="attribute-values">
-        <output
-          class="current-value"
-          :class="{ 'increased-value': increased > 0 }"
-          :aria-label="`Aktueller Wert für ${attributeName}`"
-          >{{ currentValue }}</output
-        >
-        <span
-          class="base-value"
-          :class="{ 'base-value-hidden': currentValue == null || currentValue === attributeValue }"
-        >
-          Basis {{ attributeValue }}
-        </span>
-      </div>
+  <li class="attribute-row">
+    <span class="attribute-name">{{ attributeName }}</span>
+    <div class="attribute-controls">
+      <input
+        class="app-button base-input"
+        type="number"
+        :min="MIN_BASE_ATTRIBUTE_VALUE"
+        :max="MAX_BASE_ATTRIBUTE_VALUE"
+        :value="attributeValue"
+        :aria-label="`Basiswert für ${attributeName}`"
+        @change="commitBaseValue"
+        @keydown.enter.prevent="commitBaseValue"
+      />
+      <select
+        class="app-button base-select"
+        :value="attributeValue"
+        :aria-label="`Basiswert für ${attributeName}`"
+        @change="commitBaseValue"
+      >
+        <option v-for="value in baseValueOptions" :key="value" :value="value">{{ value }}</option>
+      </select>
+      <button
+        v-for="bonus in [1, 2]"
+        :key="bonus"
+        type="button"
+        class="app-button bonus"
+        :aria-label="`Begabung +${bonus} für ${attributeName}`"
+        :aria-pressed="increased === bonus"
+        @click="store.increaseAttribute(attributeId, bonus)"
+      >
+        {{ '+'.repeat(bonus) }}
+      </button>
+      <output
+        class="result-value"
+        :class="{ 'increased-value': increased > 0 }"
+        :aria-label="`Aktueller Wert für ${attributeName}`"
+        >{{ currentValue }}</output
+      >
     </div>
-
-    <div class="attribute-actions">
-      <div class="action-group base-actions" role="group" aria-label="Basiswert">
-        <span class="action-label" aria-hidden="true">Basiswert</span>
-        <div class="action-buttons">
-          <button
-            v-for="adjustment in adjustments"
-            :key="adjustment"
-            type="button"
-            class="app-button"
-            @click="store.adjustBaseValue(attributeId, adjustment)"
-          >
-            {{ adjustment < 0 ? '−' : '+' }}{{ Math.abs(adjustment) }}
-          </button>
-        </div>
-      </div>
-
-      <div class="action-group talent-actions" role="group" aria-label="Begabung">
-        <span class="action-label" aria-hidden="true">Begabung</span>
-        <div class="action-buttons">
-          <button
-            type="button"
-            class="app-button"
-            :aria-pressed="increased === 1"
-            @click="store.increaseAttribute(attributeId, 1)"
-          >
-            +
-          </button>
-          <button
-            type="button"
-            class="app-button"
-            :aria-pressed="increased === 2"
-            @click="store.increaseAttribute(attributeId, 2)"
-          >
-            ++
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
+  </li>
 </template>
 
 <style scoped>
-.attribute-info {
-  display: grid;
-  gap: 0.75rem;
-  padding: 0.85rem 1rem;
+.attribute-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding: 0.15rem 0.4rem;
 }
 
-.attribute-header {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 0.75rem;
+.attribute-row + .attribute-row {
+  border-top: 1px solid var(--color-border);
 }
 
 .attribute-name {
   color: var(--color-heading);
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
-.attribute-values {
+.attribute-controls {
   display: grid;
-  justify-items: end;
+  flex: none;
+  grid-template-columns: 3.1rem repeat(2, 2.25rem) 2.1rem;
+  align-items: center;
+  gap: 0.25rem;
   font-variant-numeric: tabular-nums;
+}
+
+.attribute-controls .app-button {
+  min-width: 0;
+  padding-inline: 0.25rem;
+}
+
+.bonus {
+  justify-content: center;
+}
+
+.result-value {
   white-space: nowrap;
 }
 
-.current-value {
-  min-inline-size: 2ch;
-  border-radius: 8px;
-  padding-inline: 0.35rem;
-  color: var(--color-heading);
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: end;
+.base-select {
+  display: none;
 }
 
-.current-value.increased-value {
-  color: var(--color-selection-accent);
+@media (prefers-color-scheme: dark) {
+  .base-input {
+    color-scheme: dark;
+  }
 }
 
-.base-value,
-.action-label {
-  font-size: 0.85rem;
+@media (pointer: coarse) {
+  .base-input {
+    display: none;
+  }
+
+  .base-select {
+    display: block;
+  }
 }
 
-.base-value-hidden {
-  visibility: hidden;
-}
+@media (pointer: fine) {
+  @container (min-width: 19rem) {
+    .attribute-row {
+      padding: 0.25rem 0.65rem;
+    }
 
-.attribute-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-}
+    .attribute-controls {
+      grid-template-columns: 4rem repeat(2, 2.5rem) 2.1rem;
+      gap: 0.45rem;
+    }
 
-.action-group {
-  display: grid;
-  gap: 0.25rem;
-}
+    .attribute-controls .base-input {
+      padding-inline: 0.5rem;
+    }
+  }
 
-.base-actions {
-  flex: 1 1 11.75rem;
-  min-inline-size: 0;
-}
-
-.action-buttons {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.base-actions .action-buttons {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.talent-actions .action-buttons {
-  grid-template-columns: repeat(2, 2.75rem);
-}
-
-.action-buttons .app-button {
-  justify-content: center;
-  padding-inline: 0.15rem;
+  @container (min-width: 22rem) {
+    .attribute-controls {
+      grid-template-columns: 4.5rem repeat(2, 2.75rem) 2.1rem;
+      gap: 0.6rem;
+    }
+  }
 }
 </style>

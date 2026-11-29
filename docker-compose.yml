@@ -12,7 +12,7 @@ services:
       MARIADB_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD}
       MARIADB_ROOT_PASSWORD: ${DATABASE_ROOT_PASSWORD:-root}
     volumes:
-      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./db/init:/docker-entrypoint-initdb.d:ro
       - db_data:/var/lib/mysql
 
   backend:

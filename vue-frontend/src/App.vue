@@ -18,6 +18,7 @@ import { RouterView } from 'vue-router'
   <nav aria-label="Hauptnavigation">
     <RouterLink class="routerlink" to="/">Begabungsrechner</RouterLink>
     <RouterLink class="routerlink" to="/nameSuggestor">Namensvorschläge</RouterLink>
+    <RouterLink class="routerlink" to="/sprachen-schriften">Sprachen &amp; Schriften</RouterLink>
     <RouterLink class="routerlink" to="/quellen">Quellen</RouterLink>
   </nav>
   <main class="page-content">
@@ -32,7 +33,7 @@ import { RouterView } from 'vue-router'
       height="125"
     />
     <label>Beta Version</label><br />
-    <label>Web Version v0.4.3</label><br />
+    <label>Web Version v0.5.1</label><br />
     <label>Ruleset v2.15.2</label><br />
     <label>Feedback-Gebete an Makofu</label>
   </footer>

@@ -11,7 +11,7 @@ Both environments use the same base. The first `-f` loads `docker-compose.yml` a
 | [Dockerfile.dev](vue-frontend/Dockerfile.dev) and [frontend Dockerfile](vue-frontend/Dockerfile) | Vite development image and the production Vue build served by Nginx, respectively. |
 | [Backend Dockerfile](spring-backend/Dockerfile) | How Maven builds the Spring Boot JAR and how the backend container runs it. |
 | [nginx.conf](vue-frontend/nginx.conf) | How the frontend container serves Vue and proxies `/api/` to Spring Boot. Host Nginx handles `makofu.de` and HTTPS. |
-| [init.sql](db/init.sql) | Initial MariaDB schema and data, applied when MariaDB initializes an empty data volume. |
+| [db/init/](db/init/) | Numbered schema and seed SQL files for the calculator, names, and language atlas. MariaDB runs them in filename order when it initializes an empty data volume. |
 | [startup.sh](scripts/startup.sh) and [shutdown.sh](scripts/shutdown.sh) | Start and stop the local `ischeroth-dev` Compose project, which has its own database volume. |
 
 See the [README](README.md) for the local startup and webserver deployment commands.

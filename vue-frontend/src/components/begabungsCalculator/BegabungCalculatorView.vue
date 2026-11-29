@@ -16,9 +16,6 @@ onMounted(() => {
   attributeStore.ensureLoaded().catch(() => {})
   skillStore.ensureLoaded().catch(() => {})
 })
-function doNothing() {
-  window.confirm(attributeStore)
-}
 </script>
 
 <template>
@@ -27,21 +24,16 @@ function doNothing() {
   <div v-else class="split-section calculator">
     <section class="attribute-list" aria-label="Attribute">
       <h2 class="font-display">Attribute</h2>
-      <div
-        v-for="attribute in attributeStore.attributes"
-        :key="attribute.id"
-        :value="attribute.value"
-      >
+      <ul class="app-panel attribute-rows">
         <SingleAttributeView
+          v-for="attribute in attributeStore.attributes"
           :key="attribute.id"
-          :attributeId="attribute.id"
-          :attributeShortName="attribute.shortName"
-          :attributeName="attribute.name"
-          :attributeValue="attribute.value"
+          :attribute-id="attribute.id"
+          :attribute-name="attribute.name"
+          :attribute-value="attribute.value"
           :increased="attribute.increased"
-          @attribute-changed="doNothing"
-        ></SingleAttributeView>
-      </div>
+        />
+      </ul>
     </section>
     <section class="calculator-results" aria-labelledby="calculator-results-heading">
       <h2 id="calculator-results-heading" class="font-display">Grundwerte und Talente</h2>
@@ -71,5 +63,11 @@ function doNothing() {
 .result-panel {
   gap: 1.25rem;
   padding: 0.85rem 1rem;
+}
+
+.attribute-rows {
+  container-type: inline-size;
+  list-style: none;
+  padding: 0;
 }
 </style>

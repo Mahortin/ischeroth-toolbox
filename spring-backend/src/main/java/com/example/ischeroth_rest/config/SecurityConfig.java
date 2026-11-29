@@ -13,7 +13,8 @@ public class SecurityConfig {
   private static final String[] REFERENCE_DATA_ROUTES = {
     "/api/attributes", "/api/attributes/{id}",
     "/api/skills", "/api/skills/{id}",
-    "/api/names", "/api/names/{id}"
+    "/api/names", "/api/names/{id}",
+    "/api/language-atlas"
   };
 
   @Bean

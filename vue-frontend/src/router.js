@@ -14,6 +14,10 @@ const router = createRouter({
     { path: '/', component: BegabungCalculator },
     { path: '/sanityNames', component: SanityNames },
     { path: '/nameSuggestor', component: NameSuggestor },
+    {
+      path: '/sprachen-schriften',
+      component: () => import('./components/languageAtlas/LanguageAtlasView.vue'),
+    },
     { path: '/quellen', component: SourcesView },
   ],
 })

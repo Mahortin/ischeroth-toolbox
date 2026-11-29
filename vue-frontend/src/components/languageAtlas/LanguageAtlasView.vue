@@ -189,8 +189,8 @@ const connections = computed(() => {
                 {{ entry.kind }} · {{ entry.areas.join(', ') }}
                 <template v-if="entry.important"> · Essentiell</template>
               </p>
-              <h2>{{ entry.name }}</h2>
-              <p v-if="entry.description">{{ entry.description }}</p>
+              <h2 class="entry-name">{{ entry.name }}</h2>
+              <p v-if="entry.description" class="entry-description">{{ entry.description }}</p>
             </div>
             <div class="connection-languages">
               <p class="entry-meta">
@@ -228,11 +228,14 @@ const connections = computed(() => {
                   :class="{ featured: entry.important }"
                 >
                   <div class="entry-heading">
-                    <strong>{{ entry.name }}</strong>
+                    <strong class="entry-name">{{ entry.name }}</strong>
                     <span v-if="entry.important" class="entry-meta">Essentiell</span>
                   </div>
-                  <p v-if="!group.name" class="entry-meta">{{ entry.areas.join(', ') }}</p>
-                  <p v-if="entry.description">{{ entry.description }}</p>
+                  <p v-if="entry.description" class="entry-description">{{ entry.description }}</p>
+                  <p v-if="!group.name && entry.areas.length" class="entry-meta">
+                    <strong>Wo</strong>
+                    {{ entry.areas.join(', ') }}
+                  </p>
                   <p v-if="entry.related.length" class="entry-meta">
                     <strong>{{ section.relation }}</strong>
                     {{ entry.related.map((related) => related.name).join(', ') }}
@@ -339,6 +342,16 @@ strong,
   font-size: 0.85rem;
 }
 
+.entry-description {
+  font-size: 1.25rem;
+}
+
+.entry-description,
+.entry-heading + .entry-meta,
+.entry-description + .entry-meta {
+  margin-block-start: 0.4rem;
+}
+
 .area-groups .group {
   padding: 0.85rem;
   border: 1px solid var(--color-border);
@@ -363,8 +376,10 @@ strong,
   gap: 0.65rem;
 }
 
-.connection h2 {
+.entry-name {
   font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
   color: var(--color-heading);
 }
 

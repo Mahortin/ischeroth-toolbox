@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -21,16 +22,21 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.example.ischeroth_rest.config.SecurityConfig;
 import com.example.ischeroth_rest.controller.AttributeController;
+import com.example.ischeroth_rest.controller.LanguageAtlasController;
 import com.example.ischeroth_rest.controller.NameController;
 import com.example.ischeroth_rest.controller.SkillController;
 import com.example.ischeroth_rest.model.Attribute;
 import com.example.ischeroth_rest.model.Name;
 import com.example.ischeroth_rest.model.Skill;
 import com.example.ischeroth_rest.repository.AttributeRepository;
+import com.example.ischeroth_rest.repository.LanguageAtlasRepository;
+import com.example.ischeroth_rest.repository.LanguageAtlasRepository.Area;
+import com.example.ischeroth_rest.repository.LanguageAtlasRepository.AreaAssignment;
+import com.example.ischeroth_rest.repository.LanguageAtlasRepository.Atlas;
 import com.example.ischeroth_rest.repository.NameRepository;
 import com.example.ischeroth_rest.repository.SkillRepository;
 
-@WebMvcTest({AttributeController.class, NameController.class, SkillController.class})
+@WebMvcTest({AttributeController.class, NameController.class, SkillController.class, LanguageAtlasController.class})
 @Import(SecurityConfig.class)
 class ReferenceDataApiSecurityTest {
     @Autowired
@@ -44,6 +50,23 @@ class ReferenceDataApiSecurityTest {
 
     @MockitoBean
     private SkillRepository skills;
+
+    @MockitoBean
+    private LanguageAtlasRepository languageAtlas;
+
+    @Test
+    void returnsAtlasAreasAndRegionalImportance() throws Exception {
+        when(languageAtlas.readAtlas()).thenReturn(new Atlas(
+            List.of(new Area(2L, "Amon")), List.of(), List.of(),
+            List.of(new AreaAssignment(1L, 2L, false)), List.of(), List.of()
+        ));
+
+        mvc.perform(get("/api/language-atlas"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.areas[0].name").value("Amon"))
+            .andExpect(jsonPath("$.languageAreas[0].areaId").value(2))
+            .andExpect(jsonPath("$.languageAreas[0].important").value(false));
+    }
 
     @ParameterizedTest
     @ValueSource(strings = {"/api/attributes", "/api/names", "/api/skills"})
@@ -78,10 +101,10 @@ class ReferenceDataApiSecurityTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"/api/attributes", "/api/names", "/api/skills"})
+    @ValueSource(strings = {"/api/attributes", "/api/names", "/api/skills", "/api/language-atlas"})
     void rejectsAnonymousWritesBeforeReachingRepositories(String path) throws Exception {
         mvc.perform(post(path).contentType("application/json").content("{}"))
             .andExpect(status().isForbidden());
-        verifyNoInteractions(attributes, names, skills);
+        verifyNoInteractions(attributes, names, skills, languageAtlas);
     }
 }

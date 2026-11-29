@@ -18,6 +18,7 @@ import { RouterView } from 'vue-router'
   <nav aria-label="Hauptnavigation">
     <RouterLink class="routerlink" to="/">Begabungsrechner</RouterLink>
     <RouterLink class="routerlink" to="/nameSuggestor">Namensvorschläge</RouterLink>
+    <RouterLink class="routerlink" to="/sprachen-schriften">Sprachen &amp; Schriften</RouterLink>
     <RouterLink class="routerlink" to="/quellen">Quellen</RouterLink>
   </nav>
   <main class="page-content">

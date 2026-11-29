@@ -164,6 +164,7 @@ INSERT INTO language_scripts (language_id, script_id) VALUES
 (3, 1), -- Thalorai / Thyri-Ikonografie
 (4, 1), -- Wulnari / Thyri-Ikonografie
 (4, 5), -- Wulnari / Malereien
+(7, 3), -- Pachatal / Pachatal-Knoten
 (5, 4), -- Meral / Ilargia
 (6, 4); -- Rosella / Ilargia
 

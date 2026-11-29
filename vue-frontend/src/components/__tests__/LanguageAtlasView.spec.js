@@ -86,28 +86,16 @@ it('keeps area and type filters when switching layouts and shows shared scripts'
   expect(wrapper.get('.group h2').text()).toBe('Land der Riesen')
   expect(wrapper.findAll('.entry-section')).toHaveLength(1)
 
-  await choose('Schriften & Verbindungen')
-  expect(wrapper.findAll('.entry-section')).toHaveLength(1)
   await choose('Beides')
-  expect(wrapper.findAll('.connection h2').map((name) => name.text())).toEqual([
-    'Amonale-Linien',
-    'Thyri-Ikonografie',
-  ])
-  const thyriScript = wrapper
-    .findAll('.connection')
-    .find((entry) => entry.get('h2').text() === 'Thyri-Ikonografie')
-  expect(thyriScript.findAll('.related-list li').map((language) => language.text())).toEqual([
-    'Thyri',
-    'Thalorai',
-    'Wulnari',
-  ])
+  expect(names()).toEqual(['Amonal', 'Thyri', 'Amonale-Linien', 'Thyri-Ikonografie'])
+  expect(wrapper.text()).toContain('Thyri, Thalorai, Wulnari')
   await choose('Essentiell')
-  expect(wrapper.text()).toContain('Wulnari')
+  expect(names()).toContain('Wulnari')
   await wrapper.get('select').setValue('4')
-  expect(wrapper.get('.connection h2').text()).toBe('Ilargia')
-  expect(wrapper.findAll('.related-list li').map((language) => language.text())).toEqual([
-    'Meral',
-    'Rosella',
-  ])
+  expect(names()).toEqual(['Meral', 'Rosella', 'Ilargia'])
+  const ilargia = wrapper
+    .findAll('.entry')
+    .find((entry) => entry.get('.entry-name').text() === 'Ilargia')
+  expect(ilargia.text()).toContain('Meral, Rosella')
   wrapper.unmount()
 })

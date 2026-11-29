@@ -5,7 +5,6 @@ import { fetchLanguageAtlas } from '@/services/languageAtlasService'
 const layouts = [
   { id: 'catalog', label: 'Katalog' },
   { id: 'areas', label: 'Gebietsatlas' },
-  { id: 'links', label: 'Schriften & Verbindungen' },
 ]
 const types = [
   { id: 'all', label: 'Beides' },
@@ -93,17 +92,6 @@ const groups = computed(() => {
     .filter(({ id }) => area.value === null || area.value === id)
     .map((region) => ({ ...region, sections: sectionsFor(region.id) }))
 })
-const showConnections = computed(() => layout.value === 'links' && type.value === 'all')
-const connections = computed(() => {
-  const [languages, scripts] = sectionsFor(area.value).map((section) => section.entries)
-  const visibleScriptIds = new Set(scripts.map(({ id }) => id))
-  return [
-    ...scripts.map((script) => ({ ...script, kind: 'Schrift' })),
-    ...languages
-      .filter((language) => !language.related.some(({ id }) => visibleScriptIds.has(id)))
-      .map((language) => ({ ...language, kind: 'Sprache' })),
-  ].sort(byImportance)
-})
 </script>
 
 <template>
@@ -161,7 +149,7 @@ const connections = computed(() => {
       </div>
 
       <fieldset>
-        <legend>Entwurf wählen</legend>
+        <legend>Ansicht wählen</legend>
         <div class="choices">
           <button
             v-for="option in layouts"
@@ -176,43 +164,7 @@ const connections = computed(() => {
         </div>
       </fieldset>
 
-      <section v-if="showConnections" aria-label="Verbindungen">
-        <ul v-if="connections.length" class="connections">
-          <li
-            v-for="entry in connections"
-            :key="`${entry.kind}-${entry.id}`"
-            class="app-panel connection"
-            :class="{ featured: entry.important }"
-          >
-            <div>
-              <p class="entry-meta">
-                {{ entry.kind }} · {{ entry.areas.join(', ') }}
-                <template v-if="entry.important"> · Essentiell</template>
-              </p>
-              <h2 class="entry-name">{{ entry.name }}</h2>
-              <p v-if="entry.description" class="entry-description">{{ entry.description }}</p>
-            </div>
-            <div class="connection-languages">
-              <p class="entry-meta">
-                Verknüpfte {{ entry.kind === 'Schrift' ? 'Sprachen' : 'Schriften' }}
-              </p>
-              <ul v-if="entry.related.length" class="related-list">
-                <li
-                  v-for="related in entry.related"
-                  :key="related.id"
-                  :class="{ 'featured-link': related.important }"
-                >
-                  {{ related.name }}
-                </li>
-              </ul>
-              <p v-else>Keine erfasst</p>
-            </div>
-          </li>
-        </ul>
-        <p v-else>Keine Einträge für diese Auswahl.</p>
-      </section>
-
-      <div v-else class="groups" :class="{ 'area-groups': layout === 'areas' }">
+      <div class="groups" :class="{ 'area-groups': layout === 'areas' }">
         <section v-for="group in groups" :key="group.id" class="group">
           <h2 v-if="group.name" class="font-display">{{ group.name }}</h2>
           <div class="entry-columns">
@@ -256,8 +208,7 @@ const connections = computed(() => {
 .groups,
 .group,
 .entry-section,
-.entries,
-.connections {
+.entries {
   display: grid;
   gap: 0.75rem;
 }
@@ -302,8 +253,7 @@ strong,
   font-weight: 600;
 }
 
-.choices,
-.related-list {
+.choices {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
@@ -315,15 +265,12 @@ strong,
   gap: 1rem;
 }
 
-.entries,
-.connections,
-.related-list {
+.entries {
   list-style: none;
   padding: 0;
 }
 
-.entry,
-.connection {
+.entry {
   padding: 0.65rem 0.85rem;
 }
 
@@ -371,11 +318,6 @@ strong,
   border-block-start: 1px solid var(--color-border);
 }
 
-.connection {
-  display: grid;
-  gap: 0.65rem;
-}
-
 .entry-name {
   font-size: 1.2rem;
   font-weight: 700;
@@ -383,25 +325,8 @@ strong,
   color: var(--color-heading);
 }
 
-.connection-languages {
-  border-inline-start: 1px solid var(--color-border-hover);
-  padding-inline-start: 0.75rem;
-}
-
-.related-list li {
-  padding: 0.15rem 0.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-}
-
-.related-list .featured-link {
-  font-weight: 600;
-  border-color: var(--color-selection-accent);
-}
-
 @media (min-width: 700px) {
-  .entry-columns,
-  .connection {
+  .entry-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

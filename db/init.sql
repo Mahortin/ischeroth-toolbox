@@ -145,7 +145,9 @@ INSERT INTO skills (name, value, increased, skill_group, divisor, attributes) VA
 
 INSERT INTO areas (id, name) VALUES
 (1, 'Land der Riesen'),
-(2, 'Akadam');
+(2, 'Amon'),
+(3, 'Tairam'),
+(4, 'Akadam');
 
 INSERT INTO languages (id, name, description) VALUES
 (1, 'Thyri', 'Reisesprache der Satyre'),
@@ -163,15 +165,6 @@ INSERT INTO scripts (id, name, description) VALUES
 (4, 'Ilargia', 'Buchstabenschrift der Menschen von Akadam'),
 (5, 'Malereien', NULL);
 
-INSERT INTO language_areas (language_id, area_id, important) VALUES
-(1, 1, TRUE), -- Thyri / Land der Riesen
-(2, 1, TRUE), -- Amonal / Land der Riesen
-(3, 1, FALSE), -- Thalorai / Land der Riesen
-(4, 1, FALSE), -- Wulnari / Land der Riesen
-(5, 2, TRUE), -- Meral / Akadam
-(6, 2, TRUE), -- Rosella / Akadam
-(7, 1, FALSE); -- Pachatal / Land der Riesen
-
 INSERT INTO language_scripts (language_id, script_id) VALUES
 (1, 1), -- Thyri / Thyri-Ikonografie
 (2, 2), -- Amonal / Amonale-Linien
@@ -182,11 +175,33 @@ INSERT INTO language_scripts (language_id, script_id) VALUES
 (5, 4), -- Meral / Ilargia
 (6, 4); -- Rosella / Ilargia
 
+INSERT INTO language_areas (language_id, area_id, important) VALUES
+-- LdR
+(1, 1, TRUE), -- Thyri / Land der Riesen
+(2, 1, TRUE), -- Amonal / Land der Riesen
+(3, 1, FALSE), -- Thalorai / Land der Riesen
+(4, 1, FALSE), -- Wulnari / Land der Riesen
+(7, 1, FALSE), -- Pachatal / Land der Riesen
+-- Amon
+(2, 2, TRUE), -- Amonal / Land der Riesen
+(1, 2, FALSE), -- Thyri / Land der Riesen
+(3, 2, FALSE), -- Thalorai / Land der Riesen
+(4, 2, FALSE), -- Wulnari / Land der Riesen
+(7, 2, FALSE), -- Pachatal / Land der Riesen
+-- Akadam
+(5, 4, TRUE), -- Meral / Akadam
+(6, 4, TRUE); -- Rosella / Akadam
+
 INSERT INTO script_areas (script_id, area_id, important) VALUES
+-- LdR
 (1, 1, TRUE), -- Thyri-Ikonografie / Land der Riesen
 (2, 1, TRUE), -- Amonale-Linien / Land der Riesen
 (3, 1, FALSE), -- Pachatal-Knoten / Land der Riesen
-(4, 2, TRUE); -- Ilargia / Akadam
+-- Amon
+(2, 2, TRUE), -- Amonale-Linien / Amon
+-- Tairam
+-- Akadam
+(4, 4, TRUE); -- Ilargia / Akadam
 
 INSERT INTO names (name, species_group, culture_group, gender, meaning) VALUES
 ('Alrik', 'human', 'placeholder', 'male', ''),

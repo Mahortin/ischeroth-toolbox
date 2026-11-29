@@ -35,19 +35,23 @@ CREATE TABLE IF NOT EXISTS areas (
 
 CREATE TABLE IF NOT EXISTS languages (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(255) NOT NULL,
-  area_id BIGINT NOT NULL,
-  important BOOLEAN NOT NULL,
-  description TEXT NOT NULL,
-  UNIQUE (area_id, name),
-  FOREIGN KEY (area_id) REFERENCES areas (id)
+  name VARCHAR(255) NOT NULL UNIQUE,
+  description TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS scripts (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(255) NOT NULL UNIQUE,
-  important BOOLEAN,
   description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS language_areas (
+  language_id BIGINT NOT NULL,
+  area_id BIGINT NOT NULL,
+  important BOOLEAN NOT NULL DEFAULT FALSE,
+  PRIMARY KEY (language_id, area_id),
+  FOREIGN KEY (language_id) REFERENCES languages (id),
+  FOREIGN KEY (area_id) REFERENCES areas (id)
 );
 
 CREATE TABLE IF NOT EXISTS language_scripts (
@@ -61,6 +65,7 @@ CREATE TABLE IF NOT EXISTS language_scripts (
 CREATE TABLE IF NOT EXISTS script_areas (
   script_id BIGINT NOT NULL,
   area_id BIGINT NOT NULL,
+  important BOOLEAN NOT NULL DEFAULT FALSE,
   PRIMARY KEY (script_id, area_id),
   FOREIGN KEY (script_id) REFERENCES scripts (id),
   FOREIGN KEY (area_id) REFERENCES areas (id)
@@ -142,21 +147,30 @@ INSERT INTO areas (id, name) VALUES
 (1, 'Land der Riesen'),
 (2, 'Akadam');
 
-INSERT INTO languages (id, name, area_id, important, description) VALUES
-(1, 'Thyri', 1, TRUE, 'Reisesprache der Satyre'),
-(2, 'Amonal', 1, TRUE, 'Sprache der Felida von Amon'),
-(3, 'Thalorai', 1, FALSE, 'Hochsprache der Satyre'),
-(4, 'Wulnari', 1, FALSE, 'Sprache der Wolfire im Land der Riesen'),
-(5, 'Meral', 2, TRUE, 'Sprache der Menschen'),
-(6, 'Rosella', 2, TRUE, 'Sprache der Menschen von Köngireich Rosella'),
-(7, 'Pachatal', 1, FALSE, 'Sprache der Adrisya im Lan der Riesen');
+INSERT INTO languages (id, name, description) VALUES
+(1, 'Thyri', 'Reisesprache der Satyre'),
+(2, 'Amonal', 'Sprache der Felida von Amon'),
+(3, 'Thalorai', 'Hochsprache der Satyre'),
+(4, 'Wulnari', 'Sprache der Wolfire im Land der Riesen'),
+(5, 'Meral', 'Sprache der Menschen'),
+(6, 'Rosella', 'Sprache der Menschen von Köngireich Rosella'),
+(7, 'Pachatal', 'Sprache der Adrisya im Lan der Riesen');
 
-INSERT INTO scripts (id, name, important, description) VALUES
-(1, 'Thyri-Ikonografie', TRUE, 'Zeichenschrift der Satyre'),
-(2, 'Amonale-Linien', TRUE, 'Krallenschrift der Felida (~Keilschrift)'),
-(3, 'Pachatal-Knoten', FALSE, 'Knotenschrift der Adrisya'),
-(4, 'Ilargia', TRUE, 'Buchstabenschrift der Menschen von Akadam'),
-(5, 'Malereien', NULL, NULL);
+INSERT INTO scripts (id, name, description) VALUES
+(1, 'Thyri-Ikonografie', 'Zeichenschrift der Satyre'),
+(2, 'Amonale-Linien', 'Krallenschrift der Felida (~Keilschrift)'),
+(3, 'Pachatal-Knoten', 'Knotenschrift der Adrisya'),
+(4, 'Ilargia', 'Buchstabenschrift der Menschen von Akadam'),
+(5, 'Malereien', NULL);
+
+INSERT INTO language_areas (language_id, area_id, important) VALUES
+(1, 1, TRUE), -- Thyri / Land der Riesen
+(2, 1, TRUE), -- Amonal / Land der Riesen
+(3, 1, FALSE), -- Thalorai / Land der Riesen
+(4, 1, FALSE), -- Wulnari / Land der Riesen
+(5, 2, TRUE), -- Meral / Akadam
+(6, 2, TRUE), -- Rosella / Akadam
+(7, 1, FALSE); -- Pachatal / Land der Riesen
 
 INSERT INTO language_scripts (language_id, script_id) VALUES
 (1, 1), -- Thyri / Thyri-Ikonografie
@@ -168,11 +182,11 @@ INSERT INTO language_scripts (language_id, script_id) VALUES
 (5, 4), -- Meral / Ilargia
 (6, 4); -- Rosella / Ilargia
 
-INSERT INTO script_areas (script_id, area_id) VALUES
-(1, 1), -- Thyri-Ikonografie / Land der Riesen
-(2, 1), -- Amonale-Linien / Land der Riesen
-(3, 1), -- Pachatal-Knoten / Land der Riesen
-(4, 2); -- Ilargia / Akadam
+INSERT INTO script_areas (script_id, area_id, important) VALUES
+(1, 1, TRUE), -- Thyri-Ikonografie / Land der Riesen
+(2, 1, TRUE), -- Amonale-Linien / Land der Riesen
+(3, 1, FALSE), -- Pachatal-Knoten / Land der Riesen
+(4, 2, TRUE); -- Ilargia / Akadam
 
 INSERT INTO names (name, species_group, culture_group, gender, meaning) VALUES
 ('Alrik', 'human', 'placeholder', 'male', ''),

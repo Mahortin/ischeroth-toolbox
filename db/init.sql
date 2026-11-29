@@ -28,6 +28,44 @@ CREATE TABLE IF NOT EXISTS names (
   meaning VARCHAR(255) NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS areas (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS languages (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  area_id BIGINT NOT NULL,
+  important BOOLEAN NOT NULL,
+  description TEXT NOT NULL,
+  UNIQUE (area_id, name),
+  FOREIGN KEY (area_id) REFERENCES areas (id)
+);
+
+CREATE TABLE IF NOT EXISTS scripts (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL UNIQUE,
+  important BOOLEAN,
+  description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS language_scripts (
+  language_id BIGINT NOT NULL,
+  script_id BIGINT NOT NULL,
+  PRIMARY KEY (language_id, script_id),
+  FOREIGN KEY (language_id) REFERENCES languages (id),
+  FOREIGN KEY (script_id) REFERENCES scripts (id)
+);
+
+CREATE TABLE IF NOT EXISTS script_areas (
+  script_id BIGINT NOT NULL,
+  area_id BIGINT NOT NULL,
+  PRIMARY KEY (script_id, area_id),
+  FOREIGN KEY (script_id) REFERENCES scripts (id),
+  FOREIGN KEY (area_id) REFERENCES areas (id)
+);
+
 -- Set attributes
 INSERT INTO attributes (short_name, name, value, increased) VALUES
 ('Mu', 'Mut', 12, 0),
@@ -99,6 +137,41 @@ INSERT INTO skills (name, value, increased, skill_group, divisor, attributes) VA
 ('Magiekunde', 12, 0, 'Wissen', 3, 'Au,Ve,Ve'),
 ('Rechnen & Physik', 12, 0, 'Wissen', 3, 'Ve,Ve,Fi'),
 ('Rechts- & Staatskunst', 12, 0, 'Wissen', 3, 'Ve,Ve,Ch');
+
+INSERT INTO areas (id, name) VALUES
+(1, 'Land der Riesen'),
+(2, 'Akadam');
+
+INSERT INTO languages (id, name, area_id, important, description) VALUES
+(1, 'Thyri', 1, TRUE, 'Reisesprache der Satyre'),
+(2, 'Amonal', 1, TRUE, 'Sprache der Felida von Amon'),
+(3, 'Thalorai', 1, FALSE, 'Hochsprache der Satyre'),
+(4, 'Wulnari', 1, FALSE, 'Sprache der Wolfire im Land der Riesen'),
+(5, 'Meral', 2, TRUE, 'Sprache der Menschen'),
+(6, 'Rosella', 2, TRUE, 'Sprache der Menschen von Köngireich Rosella'),
+(7, 'Pachatal', 1, FALSE, 'Sprache der Adrisya im Lan der Riesen');
+
+INSERT INTO scripts (id, name, important, description) VALUES
+(1, 'Thyri-Ikonografie', TRUE, 'Zeichenschrift der Satyre'),
+(2, 'Amonale-Linien', TRUE, 'Krallenschrift der Felida (~Keilschrift)'),
+(3, 'Pachatal-Knoten', FALSE, 'Knotenschrift der Adrisya'),
+(4, 'Ilargia', TRUE, 'Buchstabenschrift der Menschen von Akadam'),
+(5, 'Malereien', NULL, NULL);
+
+INSERT INTO language_scripts (language_id, script_id) VALUES
+(1, 1), -- Thyri / Thyri-Ikonografie
+(2, 2), -- Amonal / Amonale-Linien
+(3, 1), -- Thalorai / Thyri-Ikonografie
+(4, 1), -- Wulnari / Thyri-Ikonografie
+(4, 5), -- Wulnari / Malereien
+(5, 4), -- Meral / Ilargia
+(6, 4); -- Rosella / Ilargia
+
+INSERT INTO script_areas (script_id, area_id) VALUES
+(1, 1), -- Thyri-Ikonografie / Land der Riesen
+(2, 1), -- Amonale-Linien / Land der Riesen
+(3, 1), -- Pachatal-Knoten / Land der Riesen
+(4, 2); -- Ilargia / Akadam
 
 INSERT INTO names (name, species_group, culture_group, gender, meaning) VALUES
 ('Alrik', 'human', 'placeholder', 'male', ''),

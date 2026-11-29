@@ -24,15 +24,16 @@ onMounted(() => {
   <div v-else class="split-section calculator">
     <section class="attribute-list" aria-label="Attribute">
       <h2 class="font-display">Attribute</h2>
-      <SingleAttributeView
-        v-for="attribute in attributeStore.attributes"
-        :key="attribute.id"
-        :attribute-id="attribute.id"
-        :attribute-short-name="attribute.shortName"
-        :attribute-name="attribute.name"
-        :attribute-value="attribute.value"
-        :increased="attribute.increased"
-      />
+      <ul class="app-panel attribute-rows">
+        <SingleAttributeView
+          v-for="attribute in attributeStore.attributes"
+          :key="attribute.id"
+          :attribute-id="attribute.id"
+          :attribute-name="attribute.name"
+          :attribute-value="attribute.value"
+          :increased="attribute.increased"
+        />
+      </ul>
     </section>
     <section class="calculator-results" aria-labelledby="calculator-results-heading">
       <h2 id="calculator-results-heading" class="font-display">Grundwerte und Talente</h2>
@@ -62,5 +63,11 @@ onMounted(() => {
 .result-panel {
   gap: 1.25rem;
   padding: 0.85rem 1rem;
+}
+
+.attribute-rows {
+  container-type: inline-size;
+  list-style: none;
+  padding: 0;
 }
 </style>

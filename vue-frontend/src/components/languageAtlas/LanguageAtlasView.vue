@@ -19,6 +19,7 @@ const normalizedNameQuery = computed(() => nameQuery.value.trim().toLocaleLowerC
 const essentialOnly = ref(false)
 const atlas = ref(null)
 const loadFailed = ref(false)
+const entriesContainer = ref(null)
 const collator = new Intl.Collator('de')
 const byImportance = (a, b) =>
   Number(b.important) - Number(a.important) || collator.compare(a.name, b.name)
@@ -33,6 +34,43 @@ async function loadAtlas() {
 }
 
 onMounted(loadAtlas)
+
+function toggleAllEntryDetails() {
+  const panels = [...entriesContainer.value.querySelectorAll('details.entry-information')]
+  const open = panels.some((panel) => !panel.open)
+  for (const panel of panels) {
+    panel.open = open
+  }
+}
+
+const relationLabels = {
+  close: 'nah verwandt',
+  distant: 'entfernt verwandt',
+  old: 'älter',
+  young: 'jünger',
+}
+const inverseRelation = { old: 'young', young: 'old' }
+const languageRelations = computed(() => {
+  const data = atlas.value
+  if (!data) return new Map()
+
+  const names = new Map(data.languages.map(({ id, name }) => [id, name]))
+  const relations = new Map(data.languages.map(({ id }) => [id, []]))
+  for (const { languageId, relatedLanguageId, relationType } of data.languageRelations ?? []) {
+    relations.get(languageId).push({
+      name: names.get(relatedLanguageId),
+      label: relationLabels[relationType],
+    })
+    relations.get(relatedLanguageId).push({
+      name: names.get(languageId),
+      label: relationLabels[inverseRelation[relationType] ?? relationType],
+    })
+  }
+  for (const related of relations.values()) {
+    related.sort((a, b) => collator.compare(a.name, b.name))
+  }
+  return relations
+})
 
 function sectionsFor(selectedArea) {
   const data = atlas.value
@@ -145,6 +183,11 @@ const groups = computed(() => {
             </button>
           </div>
         </fieldset>
+
+        <button type="button" class="app-button toggle-all-info" @click="toggleAllEntryDetails">
+          <span aria-hidden="true">ⓘ</span>
+          Alle Infos ein-/ausklappen
+        </button>
       </div>
 
       <fieldset>
@@ -163,7 +206,7 @@ const groups = computed(() => {
         </div>
       </fieldset>
 
-      <div class="groups" :class="{ 'area-groups': layout === 'areas' }">
+      <div ref="entriesContainer" class="groups" :class="{ 'area-groups': layout === 'areas' }">
         <section v-for="group in groups" :key="group.id" class="group">
           <h2 v-if="group.name" class="font-display">{{ group.name }}</h2>
           <div class="entry-columns">
@@ -183,14 +226,37 @@ const groups = computed(() => {
                     <span v-if="entry.important" class="entry-meta">Essentiell</span>
                   </div>
                   <p v-if="entry.description" class="entry-description">{{ entry.description }}</p>
-                  <p v-if="!group.name && entry.areas.length" class="entry-meta">
-                    <strong>Wo</strong>
-                    {{ entry.areas.join(', ') }}
-                  </p>
-                  <p v-if="entry.related.length" class="entry-meta">
-                    <strong>{{ section.relation }}</strong>
-                    {{ entry.related.map((related) => related.name).join(', ') }}
-                  </p>
+                  <details class="entry-information">
+                    <summary
+                      class="info-toggle"
+                      :aria-label="`Weitere Informationen zu ${entry.name}`"
+                    >
+                      <span aria-hidden="true">ⓘ</span>
+                    </summary>
+                    <p v-if="entry.areas.length" class="entry-meta">
+                      <strong>Wo</strong>
+                      {{ entry.areas.join(', ') }}
+                    </p>
+                    <p v-if="entry.related.length" class="entry-meta">
+                      <strong>{{ section.relation }}</strong>
+                      {{ entry.related.map((related) => related.name).join(', ') }}
+                    </p>
+                    <p
+                      v-if="section.id === 'languages' && languageRelations.get(entry.id)?.length"
+                      class="entry-meta"
+                    >
+                      <strong>Verwandte Sprachen</strong>
+                      {{
+                        languageRelations
+                          .get(entry.id)
+                          .map(({ name, label }) => `${name} (${label})`)
+                          .join(', ')
+                      }}
+                    </p>
+                    <p v-else-if="!entry.areas.length && !entry.related.length" class="entry-meta">
+                      Keine weiteren Angaben erfasst.
+                    </p>
+                  </details>
                 </li>
               </ul>
               <p v-else>Keine Einträge für diese Auswahl.</p>
@@ -234,6 +300,11 @@ const groups = computed(() => {
   cursor: text;
 }
 
+.toggle-all-info {
+  align-self: end;
+  margin-inline-start: auto;
+}
+
 fieldset {
   min-width: 0;
   padding: 0;
@@ -250,6 +321,31 @@ strong,
 .entry-heading {
   color: var(--color-heading);
   font-weight: 600;
+}
+
+.info-toggle {
+  position: absolute;
+  inset-block-start: 0.375rem;
+  inset-inline-end: 0.5rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-heading);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.info-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.info-toggle:hover,
+.entry-information[open] .info-toggle {
+  border-color: var(--color-border-hover);
+  background: var(--color-background-mute);
 }
 
 .choices {
@@ -270,10 +366,13 @@ strong,
 }
 
 .entry {
+  position: relative;
   padding: 0.65rem 0.85rem;
 }
 
 .entry-heading {
+  min-block-size: 1.9rem;
+  padding-inline-end: 2.65rem;
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -293,8 +392,7 @@ strong,
 }
 
 .entry-description,
-.entry-heading + .entry-meta,
-.entry-description + .entry-meta {
+.entry-information[open] {
   margin-block-start: 0.4rem;
 }
 

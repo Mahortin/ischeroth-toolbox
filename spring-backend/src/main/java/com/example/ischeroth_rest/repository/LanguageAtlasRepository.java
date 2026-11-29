@@ -28,7 +28,10 @@ public class LanguageAtlasRepository {
             jdbc.query("SELECT script_id, area_id, important FROM script_areas", (row, index) ->
                 new AreaAssignment(row.getLong("script_id"), row.getLong("area_id"), row.getBoolean("important"))),
             jdbc.query("SELECT language_id, script_id FROM language_scripts", (row, index) ->
-                new LanguageScript(row.getLong("language_id"), row.getLong("script_id")))
+                new LanguageScript(row.getLong("language_id"), row.getLong("script_id"))),
+            jdbc.query("SELECT language_id, related_language_id, relation_type FROM language_relations",
+                (row, index) -> new LanguageRelation(
+                    row.getLong("language_id"), row.getLong("related_language_id"), row.getString("relation_type")))
         );
     }
 
@@ -38,11 +41,13 @@ public class LanguageAtlasRepository {
         List<Entry> scripts,
         List<AreaAssignment> languageAreas,
         List<AreaAssignment> scriptAreas,
-        List<LanguageScript> languageScripts
+        List<LanguageScript> languageScripts,
+        List<LanguageRelation> languageRelations
     ) {}
 
     public record Area(long id, String name) {}
     public record Entry(long id, String name, String description) {}
     public record AreaAssignment(long entryId, long areaId, boolean important) {}
     public record LanguageScript(long languageId, long scriptId) {}
+    public record LanguageRelation(long languageId, long relatedLanguageId, String relationType) {}
 }

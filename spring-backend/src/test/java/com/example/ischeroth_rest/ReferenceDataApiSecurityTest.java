@@ -33,6 +33,7 @@ import com.example.ischeroth_rest.repository.LanguageAtlasRepository;
 import com.example.ischeroth_rest.repository.LanguageAtlasRepository.Area;
 import com.example.ischeroth_rest.repository.LanguageAtlasRepository.AreaAssignment;
 import com.example.ischeroth_rest.repository.LanguageAtlasRepository.Atlas;
+import com.example.ischeroth_rest.repository.LanguageAtlasRepository.LanguageRelation;
 import com.example.ischeroth_rest.repository.NameRepository;
 import com.example.ischeroth_rest.repository.SkillRepository;
 
@@ -55,17 +56,21 @@ class ReferenceDataApiSecurityTest {
     private LanguageAtlasRepository languageAtlas;
 
     @Test
-    void returnsAtlasAreasAndRegionalImportance() throws Exception {
+    void returnsAtlasAreasRegionalImportanceAndLanguageRelations() throws Exception {
         when(languageAtlas.readAtlas()).thenReturn(new Atlas(
             List.of(new Area(2L, "Amon")), List.of(), List.of(),
-            List.of(new AreaAssignment(1L, 2L, false)), List.of(), List.of()
+            List.of(new AreaAssignment(1L, 2L, false)), List.of(), List.of(),
+            List.of(new LanguageRelation(1L, 3L, "old"))
         ));
 
         mvc.perform(get("/api/language-atlas"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.areas[0].name").value("Amon"))
             .andExpect(jsonPath("$.languageAreas[0].areaId").value(2))
-            .andExpect(jsonPath("$.languageAreas[0].important").value(false));
+            .andExpect(jsonPath("$.languageAreas[0].important").value(false))
+            .andExpect(jsonPath("$.languageRelations[0].languageId").value(1))
+            .andExpect(jsonPath("$.languageRelations[0].relatedLanguageId").value(3))
+            .andExpect(jsonPath("$.languageRelations[0].relationType").value("old"));
     }
 
     @ParameterizedTest

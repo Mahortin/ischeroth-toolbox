@@ -2,7 +2,11 @@ INSERT INTO areas (id, name) VALUES
 (1, 'Land der Riesen'),
 (2, 'Amon'),
 (3, 'Tairam'),
-(4, 'Akadam');
+(4, 'Akadam'),
+(5, 'Echseninseln'),
+(6, 'Tsuinsuta'),
+(7, 'Zerschmetterte'),
+(8, 'diverse');
 
 INSERT INTO languages (id, name, description) VALUES
 -- Allgemein
@@ -61,6 +65,8 @@ INSERT INTO language_relations (language_id, related_language_id, relation_type)
 (1, 26, 'distant'), -- Drakkarum and Drakisch are distantly related.
 (2, 7, 'old'), -- Koßra is younger than Xal'kaira.
 (3, 5, 'young'), -- Rahadûm is younger than Kramadûm.
+(5, 34, 'distant'), -- Rahadûm and Meral are distantly related.
+(5, 35, 'distant'), -- Rahadûm and Rosella are distantly related.
 (6, 7, 'distant'), -- Xal'kaira and Tsakka'aira are distantly related.
 (9, 15, 'close'), -- Kawirikwa and Tchurukwa are closely related.
 (9, 24, 'close'), -- Kawirikwa and Kachuckwa are closely related.
@@ -97,21 +103,68 @@ INSERT INTO language_scripts (language_id, script_id) VALUES
 (35, 4); -- Rosella / Ilargia
 
 INSERT INTO language_areas (language_id, area_id, important) VALUES
+
 -- LdR
-(17, 1, TRUE), -- Thyri / Land der Riesen
-(22, 1, TRUE), -- Amonal / Land der Riesen
-(16, 1, FALSE), -- Thalorai / Land der Riesen
-(20, 1, FALSE), -- Wulnari / Land der Riesen
+(8, 1, FALSE), -- Jagrath / Land der Riesen
+(9, 1, FALSE), -- Kawirikwa / Land der Riesen
+(10, 1, FALSE), -- Krakra / Land der Riesen
+(11, 1, FALSE), -- Lacquesh / Land der Riesen
+(12, 1, FALSE), -- Oreale / Land der Riesen
 (13, 1, FALSE), -- Pachatal / Land der Riesen
+(14, 1, FALSE), -- Simtala / Land der Riesen
+(15, 1, FALSE), -- Tchurukwa / Land der Riesen
+(16, 1, FALSE), -- Thalorai / Land der Riesen
+(17, 1, TRUE), -- Thyri / Land der Riesen
+(18, 1, FALSE), -- Tlapanji / Land der Riesen
+(19, 1, FALSE), -- Ursvard / Land der Riesen
+(20, 1, FALSE), -- Wulnari / Land der Riesen
+(21, 1, FALSE), -- Xaltl / Land der Riesen
+(22, 1, TRUE), -- Amonal / Land der Riesen
+(23, 1, FALSE), -- Hara-Hara / Land der Riesen
 -- Amon
-(22, 2, TRUE), -- Amonal / Land der Riesen
-(17, 2, FALSE), -- Thyri / Land der Riesen
-(16, 2, FALSE), -- Thalorai / Land der Riesen
-(20, 2, FALSE), -- Wulnari / Land der Riesen
-(13, 2, FALSE), -- Pachatal / Land der Riesen
+(12, 2, FALSE), -- Oreale / Amon
+(13, 2, FALSE), -- Pachatal / Amon
+(14, 2, FALSE), -- Simtala / Amon
+(16, 2, FALSE), -- Thalorai / Amon
+(17, 2, FALSE), -- Thyri / Amon
+(19, 2, FALSE), -- Ursvard / Amon
+(20, 2, FALSE), -- Wulnari / Amon
+(21, 2, FALSE), -- Xaltl / Amon
+(22, 2, TRUE), -- Amonal / Amon
+(23, 2, FALSE), -- Hara-Hara / Amon
+(24, 2, FALSE), -- Kachuckwa / Amon
+-- Tairam
+(25, 3, FALSE), -- Beyla / Tairam
+(26, 3, TRUE), -- Drakisch / Tairam
+(27, 3, TRUE), -- Gorn / Tairam
+(28, 3, TRUE), -- Hansisch / Tairam
+(29, 3, FALSE), -- Jubnag / Tairam
+(30, 3, FALSE), -- Ogorin / Tairam
+(31, 3, FALSE), -- Tha'Igal / Tairam
+(32, 3, TRUE), -- Thak / Tairam
+(33, 3, FALSE), -- Tyrven / Tairam
 -- Akadam
+(3, 4, FALSE), -- Kramadûm / Akadam
+(5, 4, FALSE), -- Rahadûm / Akadam
 (34, 4, TRUE), -- Meral / Akadam
-(35, 4, TRUE); -- Rosella / Akadam
+(35, 4, FALSE), -- Rosella / Akadam
+-- Echseninseln
+(2, 5, TRUE), -- Koßra / Echseninseln
+(7, 5, FALSE), -- Xal'kaira / Echseninseln
+(34, 5, FALSE), -- Meral / Echseninseln
+(35, 5, FALSE), -- Rosella / Echseninseln
+(37, 5, FALSE), -- Yorn / Echseninseln
+-- Tsuinsuta
+(6, 6, FALSE), -- Tsakka''aira / Tsuinsuta
+(36, 6, FALSE), -- Nezugo / Tsuinsuta
+(37, 6, TRUE), -- Yorn / Tsuinsuta
+-- Zerschmetterte Land
+(22, 7, FALSE), -- Amonal / Zerschmetterte Land
+(37, 7, TRUE), -- Yorn / Zerschmetterte Land
+(38, 7, TRUE), -- Nalakschuv / Zerschmetterte Land
+(39, 7, FALSE), -- Naxchuv / Zerschmetterte Land
+-- diverse
+(40, 8, FALSE); -- Atamon / diverse
 
 INSERT INTO script_areas (script_id, area_id, important) VALUES
 -- LdR

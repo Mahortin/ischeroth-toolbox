@@ -15,6 +15,8 @@ const types = [
 const layout = ref('catalog')
 const area = ref(null)
 const type = ref('all')
+const nameQuery = ref('')
+const normalizedNameQuery = computed(() => nameQuery.value.trim().toLocaleLowerCase('de'))
 const essentialOnly = ref(false)
 const atlas = ref(null)
 const loadFailed = ref(false)
@@ -70,7 +72,8 @@ function sectionsFor(selectedArea) {
   })
   const matches = (entry) =>
     (selectedArea === null || entry.areaIds.has(selectedArea)) &&
-    (!essentialOnly.value || entry.important)
+    (!essentialOnly.value || entry.important) &&
+    entry.name.toLocaleLowerCase('de').includes(normalizedNameQuery.value)
 
   for (const entry of [...languages, ...scripts]) {
     entry.related = entry.related.filter(matches).sort(byImportance)
@@ -124,6 +127,11 @@ const connections = computed(() => {
               {{ region.name }}
             </option>
           </select>
+        </label>
+
+        <label class="name-filter">
+          <strong>Nach Namen filtern</strong>
+          <input v-model="nameQuery" class="app-button" type="search" placeholder="z. B. th" />
         </label>
 
         <fieldset>
@@ -261,9 +269,15 @@ const connections = computed(() => {
   padding: 0.85rem;
 }
 
-.area-filter {
+.area-filter,
+.name-filter {
   display: grid;
   gap: 0.35rem;
+}
+
+.name-filter input {
+  max-inline-size: 100%;
+  cursor: text;
 }
 
 fieldset {

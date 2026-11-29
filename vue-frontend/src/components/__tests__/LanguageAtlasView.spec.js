@@ -57,6 +57,15 @@ it('keeps area and type filters when switching layouts and shows shared scripts'
       .trigger('click')
   const names = () => wrapper.findAll('.entry-heading strong').map((name) => name.text())
 
+  const search = wrapper.get('input[type="search"]')
+  await search.setValue(' tH ')
+  expect(names()).toEqual(['Thyri', 'Thyri-Ikonografie'])
+  await search.setValue('YrI')
+  expect(names()).toEqual(['Thyri', 'Thyri-Ikonografie'])
+  await search.setValue('xyz')
+  expect(names()).toEqual([])
+  await search.setValue('')
+
   expect(wrapper.findAll('option').map((option) => option.text())).toContain('Tairam')
   await wrapper.get('select').setValue('2')
   await choose('Sprachen')

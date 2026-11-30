@@ -93,9 +93,9 @@ INSERT INTO scripts (id, name, description) VALUES
 (4, 'Zwergenrunen', 'Runenschrift (~Furthark)'),
 -- Land der Riesen
 (5, 'Thyri-Ikonografie', 'Zeichenschrift der Satyre'),
+(6, 'Pachatal-Knoten', 'Knotenschrift der Adrisya'),
 -- Amon
-(6, 'Amonale-Linien', 'Krallenschrift der Felida (~Keilschrift)'),
-(7, 'Pachatal-Knoten', 'Knotenschrift der Adrisya'),
+(7, 'Amonale-Linien', 'Krallenschrift der Felida (~Keilschrift)'),
 -- Tairam
 (8, 'Drakkische Lettern', 'Buchstabenschrift Tairams'),
 (9, 'Linien der Erleuchtung', 'Ligaturschrift'),
@@ -104,19 +104,44 @@ INSERT INTO scripts (id, name, description) VALUES
 (11, 'Ilargia', 'Buchstabenschrift der Menschen von Akadam'),
 -- Echseninseln
 -- Tsuinsuta
+(12, 'Yorsho', 'Zeichenschrift des Jadereichs');
 -- Zerschmetterte Lande
 -- divers
-(12, 'Malereien', NULL);
 
 INSERT INTO language_scripts (language_id, script_id) VALUES
-(17, 5), -- Thyri / Thyri-Ikonografie
-(22, 6), -- Amonal / Amonale-Linien
+-- allgemein
+(2, 1), -- Koßra / Echsische Zeichen
+(6, 1), -- Tsakka''aira / Echsische Zeichen
+(7, 1), -- Xal''kaira / Echsische Zeichen
+(4, 2), -- Lorenya / Erenya
+(11, 3), -- Lacquesh / Seerunen
+(38, 3), -- Nalakschuv / Seerunen
+(3, 4), -- Kramadûm / Zwergenrunen
+(5, 4), -- Rahadûm / Zwergenrunen
+-- Land der Riesen
 (16, 5), -- Thalorai / Thyri-Ikonografie
-(20, 5), -- Wulnari / Thyri-Ikonografie
-(20, 12), -- Wulnari / Malereien
-(13, 7), -- Pachatal / Pachatal-Knoten
+(17, 5), -- Thyri / Thyri-Ikonografie
+(13, 6), -- Pachatal / Pachatal-Knoten
+-- Amon
+(22, 7), -- Amonal / Amonale-Linien
+-- Tairam
+(25, 8), -- Beyla / Drakkische Lettern
+(26, 8), -- Drakisch / Drakkische Lettern
+(28, 8), -- Hansisch / Drakkische Lettern
+(27, 9), -- Gorn / Linien der Erleuchtung
+(30, 9), -- Ogorin / Linien der Erleuchtung
+(29, 10), -- Jubnag / Orkglyphen
+(31, 10), -- Tha''Igal / Orkglyphen
+(32, 10), -- Thak / Orkglyphen
+-- Akadam
 (34, 11), -- Meral / Ilargia
-(35, 11); -- Rosella / Ilargia
+(35, 11), -- Rosella / Ilargia
+-- Echseninseln
+-- Tsuinsuta
+(37, 12); -- Yorn / Yorsho
+-- Zerschmetterte Lande
+-- divers
+
 
 INSERT INTO language_areas (language_id, area_id, important) VALUES
 
@@ -185,10 +210,10 @@ INSERT INTO language_areas (language_id, area_id, important) VALUES
 INSERT INTO script_areas (script_id, area_id, important) VALUES
 -- LdR
 (5, 1, TRUE), -- Thyri-Ikonografie / Land der Riesen
-(6, 1, TRUE), -- Amonale-Linien / Land der Riesen
-(7, 1, FALSE), -- Pachatal-Knoten / Land der Riesen
+(7, 1, TRUE), -- Amonale-Linien / Land der Riesen
+(6, 1, FALSE), -- Pachatal-Knoten / Land der Riesen
 -- Amon
-(6, 2, TRUE), -- Amonale-Linien / Amon
+(7, 2, TRUE), -- Amonale-Linien / Amon
 -- Tairam
 -- Akadam
 (11, 4, TRUE); -- Ilargia / Akadam

@@ -145,7 +145,7 @@ INSERT INTO language_scripts (language_id, script_id) VALUES
 
 INSERT INTO language_areas (language_id, area_id, important) VALUES
 
--- LdR
+-- Land der Riesen
 (8, 1, FALSE), -- Jagrath / Land der Riesen
 (9, 1, FALSE), -- Kawirikwa / Land der Riesen
 (10, 1, FALSE), -- Krakra / Land der Riesen
@@ -175,6 +175,7 @@ INSERT INTO language_areas (language_id, area_id, important) VALUES
 (23, 2, FALSE), -- Hara-Hara / Amon
 (24, 2, FALSE), -- Kachuckwa / Amon
 -- Tairam
+(5, 3, FALSE), -- Rahadûm / Tairam
 (25, 3, FALSE), -- Beyla / Tairam
 (26, 3, TRUE), -- Drakisch / Tairam
 (27, 3, TRUE), -- Gorn / Tairam
@@ -208,12 +209,32 @@ INSERT INTO language_areas (language_id, area_id, important) VALUES
 (40, 8, FALSE); -- Atamon / diverse
 
 INSERT INTO script_areas (script_id, area_id, important) VALUES
--- LdR
+-- Land der Riesen
 (5, 1, TRUE), -- Thyri-Ikonografie / Land der Riesen
 (7, 1, TRUE), -- Amonale-Linien / Land der Riesen
 (6, 1, FALSE), -- Pachatal-Knoten / Land der Riesen
 -- Amon
 (7, 2, TRUE), -- Amonale-Linien / Amon
 -- Tairam
+(8, 3, TRUE), -- Drakkische Lettern / Tairam
+(9, 3, TRUE), -- Linien der Erleuchtung / Tairam
+(10, 3, FALSE), -- Orkglyphen / Tairam
+(1, 3, FALSE), -- Echsische Zeichen / Tairam
+(2, 3, FALSE), -- Erenya / Tairam
+(3, 3, FALSE), -- Seerunen / Tairam
+(4, 3, FALSE), -- Zwergenrunen / Tairam
 -- Akadam
-(11, 4, TRUE); -- Ilargia / Akadam
+(11, 4, TRUE), -- Ilargia / Akadam
+(2, 4, FALSE), -- Erenya / Akadam
+(3, 4, FALSE), -- Seerunen / Akadam
+(4, 4, FALSE), -- Zwergenrunen / Akadam
+-- Echseninseln
+(1, 5, TRUE), -- Echsische Zeichen / Echseninseln
+(3, 5, FALSE), -- Seerunen / Echseninseln
+-- Tsuinsuta
+(12, 6, TRUE), -- Yorsho / Tsuinsuta
+-- Zerschmetterte Land
+(12, 7, TRUE), -- Yorsho / Zerschmetterte Land
+(3, 7, TRUE), -- Seerunen / Zerschmetterte Land
+(7, 7, FALSE); -- Amonale-Linien / Zerschmetterte Land
+-- diverse
